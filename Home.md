@@ -1,0 +1,2 @@
+Ce wiki concerne l'algorithme Bafna-Berman-Fujito, paru dans [V. Bafna, P. Berman, and T. Fujito. A
+2-approximation algorithm for the undirected feedback vertex set problem. SIAM Journal of Discrete Mathematics, 12(3) :289-297, 1999]
