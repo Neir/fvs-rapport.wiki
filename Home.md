@@ -1,2 +1,2 @@
-Ce wiki est une explication de l'implementation de l'algorithme Bafna-Berman-Fujito (disponible [ici](https://github.com/Neir/fvs-rapport/blob/master/vfs_bafna.pdf)), paru dans [V. Bafna, P. Berman, and T. Fujito. A
-2-approximation algorithm for the undirected feedback vertex set problem. SIAM Journal of Discrete Mathematics, 12(3) :289-297, 1999]
+Ce wiki est une explication de l'implementation de l'algorithme Bafna-Berman-Fujito (disponible [ici](https://github.com/Neir/fvs-rapport/blob/master/vfs_bafna.pdf)), paru dans _[V. Bafna, P. Berman, and T. Fujito. A_
+_2-approximation algorithm for the undirected feedback vertex set problem. SIAM Journal of Discrete Mathematics, 12(3) :289-297, 1999]_
