@@ -1,5 +1,5 @@
 Ce wiki est une explication de l'implementation de l'algorithme Bafna-Berman-Fujito , paru dans _[V. Bafna, P. Berman, and T. Fujito. A_
-_2-approximation algorithm for the undirected feedback vertex set problem. SIAM Journal of Discrete Mathematics, 12(3) :289-297, 1999]_(disponible [ici](https://github.com/Neir/fvs-rapport/blob/master/vfs_bafna.pdf))
+_2-approximation algorithm for the undirected feedback vertex set problem. SIAM Journal of Discrete Mathematics, 12(3) :289-297, 1999]_([disponible ici](https://github.com/Neir/fvs-rapport/blob/master/vfs_bafna.pdf)).
 Cette algorithme fourni une solution très satisfaisante au problème Feedback Vertex Set (fvs) dans un graph non orienté se basant sur la recherche de cycles semi-disjoints.
 
 ## Utilitaires
