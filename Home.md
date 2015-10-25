@@ -2,9 +2,15 @@ Ce wiki est une explication de l'implementation de l'algorithme Bafna-Berman-Fuj
 _2-approximation algorithm for the undirected feedback vertex set problem. SIAM Journal of Discrete Mathematics, 12(3) :289-297, 1999]_(disponible [ici](https://github.com/Neir/fvs-rapport/blob/master/vfs_bafna.pdf))
 
 ## Introduction :
-Résumé de nos choix d'implémentation, langage java, différentes classes
+Résumé de l'algo, choix d'implémentation, langage java, différentes classes
 
 ## Utilitaires :
 Dans cette partie, nous nous intéressons à la classe [Evaluation.java](https://github.com/mkulish/UPMC-AAGA-FVS/blob/master/src/algorithms/Evaluation.java) qui regroupe différentes méthodes de base pour l'évaluation de l'algorithme.
 
+    ArrayList<Point> neighbor(Point p, ArrayList<Point> vertices)
+
+Pour nos tests, on travail sur un ensemble de point et non directement un graph. On considére qu'il y a un arc entre deux points lorsqu'ils sont relativements proches l'un de l'autre (à une distance inférieure à 100 pixels). Cette méthode sert à vérifier si 
+
     boolean isValide(ArrayList<Point> origPoints, ArrayList<Point> fvs)    
+
+Cette méthode sert à vérifier que notre ensemble de points à supprimer vérifie bien une solution valide, c'est à dire que les points restants ne forment pas de cycle entre eux.
