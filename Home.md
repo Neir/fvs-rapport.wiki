@@ -17,5 +17,14 @@ Cette méthode sert à vérifier que notre ensemble de points à supprimer `fvs`
 
 ## Graph
 
+    class Graph extends HashMap<Point, ArrayList<Point>>
+
+On utilise un objet graph pour représenter notre nuage de points. Le graph est une hashMap contenant une liste de ces points ainsi que la liste des voisins de chacun de ces points.
+
+Cette classe réalise un certain nombre d'opérations primaires sur un graph : 
+- `boolean delet(Point point)` qui supprime le point du graph;
+- `int degre(Point p)` qui compte le nombre;
+
+
 
 ## Bafna-Berman-Fujito
