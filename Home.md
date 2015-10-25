@@ -38,25 +38,6 @@ cleanup ne garde que les points du graph ayant au moins 2 voisins et supprime le
 
 ## Bafna-Berman-Fujito
 
-	public ArrayList<Point> calculFVS(ArrayList<Point> points) {
-		ArrayList<Point> Fmin=null;
-		ArrayList<Point> Fcourant;
-		int min=Integer.MAX_VALUE;
-		
-		for(int i=0;i<points.size() || min>78;i++){
-			Collections.shuffle(points); //mélange la liste, possible d'avoir un meilleur résultat
-			Fcourant=compute(points);
-			if(Fcourant.size()<min){
-				min=Fcourant.size();
-				Fmin=Fcourant;
-			}
-			
-		}
-		return Fmin;
-	}
-
-
-
 	public ArrayList<Point> compute(ArrayList<Point> points){
 		ArrayList<Point> F=new ArrayList<>();
 		HashMap<Point, Double> w=new HashMap<>();
@@ -114,3 +95,24 @@ cleanup ne garde que les points du graph ayant au moins 2 voisins et supprime le
 
 		return F;
 	}
+
++++++++++++++++++++++++++++++++++++++
+
+	 public ArrayList<Point> calculFVS(ArrayList<Point> points) {
+		ArrayList<Point> Fmin=null;
+		ArrayList<Point> Fcourant;
+		int min=Integer.MAX_VALUE;
+		
+		for(int i=0;i<points.size() || min>78;i++){
+			Collections.shuffle(points); //mélange la liste, possible d'avoir un meilleur résultat
+			Fcourant=compute(points);
+			if(Fcourant.size()<min){
+				min=Fcourant.size();
+				Fmin=Fcourant;
+			}
+			
+		}
+		return Fmin;
+	}
+
+On relance l'algorithme de calcule du fvs sur une liste de points mélangés afin d'observer d'autres solutions possibles et de récupérer la meilleure.
