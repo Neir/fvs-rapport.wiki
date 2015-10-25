@@ -11,6 +11,6 @@ Dans cette partie, nous nous intéressons à la classe [Evaluation.java](https:/
 
 Pour nos tests, on travail sur un ensemble de points `vertices` et non directement un graph. On considére qu'il y a un arc entre deux points lorsqu'ils sont relativements proches l'un de l'autre (à une distance inférieure à 100 pixels). Cette fonction sert à lister les points voisins du `Point p` (i.e. qui sont reliés à `p` par un arc).
 
-`boolean isValide(ArrayList<Point> origPoints, ArrayList<Point> fvs)    `
+    boolean isValide(ArrayList<Point> origPoints, ArrayList<Point> fvs)
 
-Cette méthode sert à vérifier que notre ensemble de points à supprimer `fvs` vérifie bien une solution valide dans l'ensemble de points `origPoints` du graph de test, c'est à dire que les points restants (<`origPoints` - `fvs`>) ne forment pas de cycle entre eux.
+Cette méthode sert à vérifier que notre ensemble de points à supprimer `fvs` vérifie bien une solution valide dans l'ensemble de points `origPoints` du graph de test, c'est à dire que les points restants (`origPoints` - `fvs`) ne forment pas de cycle entre eux. On peut aussi utiliser cette méthode pour trouver des cycles sur des sous-ensemble de points du graph.
