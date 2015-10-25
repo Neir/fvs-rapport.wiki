@@ -1,12 +1,6 @@
 Ce wiki est une explication de l'implementation de l'algorithme Bafna-Berman-Fujito , paru dans _[V. Bafna, P. Berman, and T. Fujito. A_
 _2-approximation algorithm for the undirected feedback vertex set problem. SIAM Journal of Discrete Mathematics, 12(3) :289-297, 1999]_(disponible [ici](https://github.com/Neir/fvs-rapport/blob/master/vfs_bafna.pdf))
 
-
-## Introduction
-
-
-Résumé de l'algo, choix d'implémentation, langage java, différentes classes
-
 ## Utilitaires
 Dans cette partie, nous nous intéressons à la classe [Evaluation.java](https://github.com/mkulish/UPMC-AAGA-FVS/blob/master/src/algorithms/Evaluation.java) qui regroupe différentes méthodes de base pour l'évaluation de l'algorithme.
 
@@ -32,7 +26,72 @@ Les autres méthodes sont directements liés à l'implementation de l'algorithme
 
     ArrayList<Point> findSemidisjointCycle()
 
+Cette méthode renvoie la liste des points appartenant à un cycle semi-disjoint ou null si le graph ne contient aucun cycle semi-disjoint.
 
+    int countException(List<Point> points)
+
+Cette méthode compte le nombre de points du graph ayant un degrés suppérieur à 2.
+
+    void cleanup()
+
+cleanup ne garde que les points du graph ayant au moins 2 voisins et supprime les autres.
 
 ## Bafna-Berman-Fujito
 
+	public ArrayList<Point> compute(ArrayList<Point> points){
+		ArrayList<Point> F=new ArrayList<>();
+		HashMap<Point, Double> w=new HashMap<>();
+		Stack<Point> stack=new Stack<>();
+		
+		//Initialisation des poids a 1
+		for(Point p:points){
+			w.put(p, 1.0);
+		}
+		
+		Evaluation eval= new Evaluation();
+		//Construction du graphe en fonction de l'évalution eval
+		Graph g=new Graph(points,eval);
+
+		g.cleanup();
+
+		while(!g.keySet().isEmpty()){
+			
+			ArrayList<Point> C=g.findSemidisjointCycle();
+			ArrayList<Point> V=new ArrayList<>(g.keySet());
+			
+			if(C!=null){//Application dans le cas d'un cycle semidisjoint
+				Double l=minW(C, w, g,0);
+
+				for(Point u:C){
+					w.put(u, w.get(u)-l);
+				}
+				
+			}else{//Application dans le cas où il n'y à pas de cycle semidisjoint
+				Double l=minW(new ArrayList<>(g.keySet()), w, g, 1);
+				
+				for(Point u:V){
+					w.put(u, w.get(u)-l*(g.degre(u)-1.0));
+				}
+			}
+			
+			//On enlève tout les points de poids un
+			for(Point u:V){
+				if(w.get(u)<=0.0){
+					g.delect(u);
+					F.add(u);
+					stack.push(u);
+				}
+			}
+			g.cleanup();
+		}
+		
+		//On rafine la liste des points enlevés
+		while(!stack.isEmpty()){
+			Point u=stack.pop();
+			F.remove(u);
+			if(!eval.isValide(points, F))
+				F.add(u);
+		}
+
+		return F;
+	}
