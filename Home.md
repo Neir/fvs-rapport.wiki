@@ -96,7 +96,9 @@ cleanup ne garde que les points du graph ayant au moins 2 voisins et supprime le
 		return F;
 	}
 
-+++++++++++++++++++++++++++++++++++++
+La fonction compute est le coeur de l'implémentation de l'algorithme Bafna-Berman-Fujito, elle exploite toutes les méthodes décrites précédemment et renvoie une solution au problème Feedback Vertex Set.
+Elle prend en paramètre la liste des points à traiter. On commence par construire un graph à partir de ces points et on leur initialise un poids à 0.
+
 
 	 public ArrayList<Point> calculFVS(ArrayList<Point> points) {
 		ArrayList<Point> Fmin=null;
@@ -104,7 +106,7 @@ cleanup ne garde que les points du graph ayant au moins 2 voisins et supprime le
 		int min=Integer.MAX_VALUE;
 		
 		for(int i=0;i<points.size() || min>78;i++){
-			Collections.shuffle(points); //mélange la liste, possible d'avoir un meilleur résultat
+			Collections.shuffle(points);
 			Fcourant=compute(points);
 			if(Fcourant.size()<min){
 				min=Fcourant.size();
