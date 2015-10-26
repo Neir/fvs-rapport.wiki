@@ -7,7 +7,7 @@ Dans cette partie, nous nous intéressons à la classe [Evaluation.java](https:/
 
     ArrayList<Point> neighbor(Point p, ArrayList<Point> vertices)
 
-Pour nos tests, on travail sur un ensemble de points `vertices` et non directement un graph. On considére qu'il y a un arc entre deux points lorsqu'ils sont relativements proches l'un de l'autre (à une distance inférieure à 100 pixels). Cette fonction sert à lister les points voisins du `Point p` (i.e. qui sont reliés à `p` par un arc).
+Pour nos tests, on prend en entrée un ensemble de points `vertices` et non directement un graph. On considére qu'il y a un arc entre deux points lorsqu'ils sont relativements proches l'un de l'autre (à une distance inférieure à 100 pixels). Cette fonction sert à lister les points voisins du `Point p` (i.e. qui sont reliés à `p` par un arc).
 
     boolean isValide(ArrayList<Point> origPoints, ArrayList<Point> fvs)
 
@@ -98,7 +98,10 @@ cleanup ne garde que les points du graph ayant au moins 2 voisins et supprime le
 	}
 
 La fonction compute est le coeur de l'implémentation de l'algorithme Bafna-Berman-Fujito, elle exploite toutes les méthodes décrites précédemment et renvoie une solution au problème Feedback Vertex Set.
-Elle prend en paramètre la liste des points à traiter. On commence par construire un graph à partir de ces points et on leur initialise un poids à 0.
+Elle prend en paramètre la liste des points à traiter. On commence par construire un graph à partir de ces points et on initialise leur poids à 1.0.
+On utilise la fonction `cleanup()` sur le graph g pour ne garder que les points ayant plusieurs voisins. Ensuite, tant que g contient encore des points, on recherche si il existe un cycle semi-disjoint dans g et on pondère chaque point en fonction du résultat.
+On liste les points qui ont un poids inférieur ou égale à 0 en vu de les supprimer.
+Pour finir, on supprime un à un les points révélés par l'algorithme jusqu'à ce que l'on obtienne une solution valide (lorsque l'on s'est débarrassé de tous les cycles), certains points à supprimer seront donc concervés.
 
 
 	 public ArrayList<Point> calculFVS(ArrayList<Point> points) {
