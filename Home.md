@@ -17,7 +17,7 @@ Cette méthode sert à vérifier que notre ensemble de points à supprimer `fvs`
 
     class Graph extends HashMap<Point, ArrayList<Point>>
 
-On utilise un objet graph pour représenter notre nuage de points. Le graph est une hashMap contenant une liste de ces points ainsi que la liste des voisins de chacun de ces points.
+On utilise un objet [Graph.java](https://github.com/mkulish/UPMC-AAGA-FVS/blob/master/src/algorithms/Graph.java) pour représenter notre nuage de points. Le graph est une hashMap contenant une liste de ces points ainsi que la liste des voisins de chacun de ces points.
 
 Cette classe réalise un certain nombre d'opérations primaires sur un graph : 
 - `boolean delet(Point point)` qui supprime `point` du graph;
@@ -38,6 +38,8 @@ Cette méthode compte le nombre de points du graph ayant un degrés suppérieur 
 cleanup ne garde que les points du graph ayant au moins 2 voisins et supprime les autres.
 
 ## Bafna-Berman-Fujito
+
+Les fonctions suivantes sont implémentées dans la classe [DefaultTeam.java](https://github.com/mkulish/UPMC-AAGA-FVS/blob/master/src/algorithms/DefaultTeam.java)
 
 	public ArrayList<Point> compute(ArrayList<Point> points){
 		ArrayList<Point> F=new ArrayList<>();
