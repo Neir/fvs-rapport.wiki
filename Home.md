@@ -100,7 +100,7 @@ cleanup ne garde que les points du graph ayant au moins 2 voisins et supprime le
 La fonction compute est le coeur de l'implémentation de l'algorithme Bafna-Berman-Fujito, elle exploite toutes les méthodes décrites précédemment et renvoie une solution au problème Feedback Vertex Set.
 Elle prend en paramètre la liste des points à traiter. On commence par construire un graph à partir de ces points et on initialise leur poids à 1.0.
 On utilise la fonction `cleanup()` sur le graph g pour ne garder que les points ayant plusieurs voisins. Ensuite, tant que g contient encore des points, on recherche si il existe un cycle semi-disjoint dans g et on pondère chaque point en fonction du résultat.
-On liste les points qui ont un poids inférieur ou égale à 0 en vu de les supprimer.
+On liste les points qui ont un poids inférieur ou égal à 0 en vu de les supprimer.
 Pour finir, on supprime un à un les points révélés par l'algorithme jusqu'à ce que l'on obtienne une solution valide (lorsque l'on s'est débarrassé de tous les cycles), certains points à supprimer seront donc concervés.
 
 
